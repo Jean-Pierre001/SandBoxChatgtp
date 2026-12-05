@@ -1,10 +1,80 @@
-# SandBoxChatgtp
+# SandBoxChatgtp · Prototipo de distribuidora
 
-Base de proyectos Node.js siguiendo la arquitectura y las convenciones de desarrollo utilizadas en Node-Navilens y las preferencias de trabajo del autor.
+Prototipo web de una distribuidora multiproducto. Incluye una tienda pública para clientes y un panel de administración para gestionar catálogo e inventario.
 
-Este README funciona como **guía obligatoria del proyecto**. Antes de agregar funcionalidades, modificar archivos o incorporar dependencias, se deben respetar estas reglas.
+La arquitectura y las convenciones de desarrollo están documentadas en este archivo y deben mantenerse en futuras iteraciones.
+
+## Puesta en marcha
+
+Requisitos: Node.js 20 o superior y npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Abrir en el navegador:
+
+- Tienda de clientes: http://localhost:3000/catalogo
+- Panel administrador: http://localhost:3000/admin
+
+## Qué incluye el prototipo
+
+### Vista de clientes
+
+- Catálogo visual con productos de ejemplo.
+- Búsqueda por nombre y categoría.
+- Filtros por categoría.
+- Precio, presentación, SKU y disponibilidad.
+- Carrito de pedido con cantidades y subtotal estimado.
+- Preparación de una consulta de pedido mediante WhatsApp.
+- Diseño responsive para escritorio, tablet y móvil.
+
+### Panel de administración
+
+- Resumen de productos, unidades, valor estimado del inventario y alertas de stock bajo.
+- Tabla de inventario con búsqueda.
+- Alta y edición de productos.
+- Carga individual desde formulario.
+- Importación de archivos CSV.
+- Importación pegando filas copiadas desde una planilla.
+- Los cambios del inventario se reflejan en el catálogo público mientras el servidor está activo.
+
+### Formato de importación
+
+La primera fila puede incluir encabezados. Las columnas deben seguir este orden:
+
+```text
+nombre,categoria,precio,stock,sku,unidad,imagen
+```
+
+Ejemplo:
+
+```csv
+nombre,categoria,precio,stock,sku,unidad,imagen
+Arroz largo fino,Almacén,1800,25,ALM-010,paquete 1 kg,https://ejemplo.com/arroz.jpg
+Detergente limón,Limpieza,1450,18,LIM-010,botella 750 ml,https://ejemplo.com/detergente.jpg
+```
+
+También se aceptan archivos separados por punto y coma o tabulaciones. El importador tiene un límite de 500 filas por operación.
+
+## Alcance y limitaciones actuales
+
+Este es un prototipo funcional de interfaz, no un sistema listo para producción.
+
+- El inventario vive en memoria dentro del proceso Node.js. Al reiniciar el servidor, vuelve a los datos de ejemplo.
+- No hay base de datos ni persistencia real.
+- El panel administrador no tiene autenticación ni autorización. No debe exponerse públicamente.
+- El pedido se prepara como mensaje de WhatsApp. No se registra como orden en el servidor.
+- No hay integración real con medios de pago, facturación, logística ni proveedores.
+- Los productos, precios, imágenes y métricas son datos ilustrativos.
+- Las imágenes externas requieren conexión a internet.
+
+Antes de producción se deberá definir e implementar base de datos, autenticación real, permisos, persistencia de imágenes, gestión de pedidos y políticas de precios.
 
 ---
+
+# Guía de arquitectura y reglas del proyecto
 
 ## 1. Filosofía de desarrollo
 
@@ -18,123 +88,66 @@ Este README funciona como **guía obligatoria del proyecto**. Antes de agregar f
 
 ## 2. Tecnologías y convenciones
 
-### Backend
-
-- Node.js.
-- Express 5.
-- CommonJS como sistema de módulos: `require()` y `module.exports`.
-- EJS para renderizar vistas del servidor.
-- Express Session cuando el proyecto necesite sesiones.
-- SQLite u otro motor de base de datos según las necesidades del proyecto. La elección debe definirse antes de implementar persistencia.
-
-### Estilo JavaScript
-
-- No utilizar punto y coma al final de las instrucciones.
-- Usar nombres descriptivos para variables, funciones y módulos.
-- Preferir `const` y utilizar `let` únicamente cuando el valor deba cambiar.
-- Mantener la indentación y el formato uniformes.
-- Desestructurar módulos cuando mejore la lectura: `const { Router } = require('express')`.
-- Evitar variables globales y efectos secundarios innecesarios.
-- No mezclar estilos de módulos CommonJS y ES Modules dentro del mismo backend.
-- No agregar TypeScript, Babel ni herramientas de compilación si no son necesarias y aprobadas para el proyecto.
+- Node.js y Express 5.
+- CommonJS: `require()` y `module.exports`.
+- EJS para vistas renderizadas desde el servidor.
+- JavaScript sin punto y coma al final de las instrucciones.
+- Preferir `const`, usar `let` solo cuando el valor cambie.
+- Nombres descriptivos y consistentes.
+- No mezclar CommonJS y ES Modules en el backend.
+- No agregar TypeScript, Babel ni herramientas de compilación sin necesidad y aprobación.
+- Mantener las dependencias al mínimo razonable.
 
 ## 3. Arquitectura MVC
 
-El backend debe separar responsabilidades en capas:
+Flujo obligatorio:
+
+```text
+Cliente → Routes → Controller → Service → Model → Datos
+```
 
 | Capa | Responsabilidad |
 |---|---|
-| Routes | Define endpoints y conecta métodos HTTP con controladores |
+| Routes | Declara endpoints y conecta middleware/controladores |
 | Controllers | Interpreta la petición y construye la respuesta |
-| Services | Contiene reglas de negocio, validaciones y coordinación de operaciones |
-| Models | Accede, consulta y modifica los datos |
-| Config | Centraliza configuración de la aplicación |
-| Database | Inicializa y administra la conexión y persistencia |
+| Services | Lógica de negocio, reglas y validaciones |
+| Models | Acceso y manipulación de datos |
+| Config | Configuración centralizada |
+| Database | Conexiones y persistencia |
+| Middleware | Autenticación, autorización y procesos transversales |
 | Utils | Funciones auxiliares reutilizables |
-| Middleware | Autenticación, autorización y procesamiento transversal |
 
-### Flujo obligatorio
+### Rutas centralizadas
 
-```text
-Cliente
-  |
-  v
-Routes
-  |
-  v
-Controller
-  |
-  v
-Service
-  |
-  v
-Model
-  |
-  v
-Base de datos
-```
-
-La respuesta vuelve desde el controlador hacia el cliente. Las capas no deben saltarse responsabilidades sin una razón concreta.
-
-### Routes
-
-- **Todas las rutas HTTP deben declararse en un único archivo:** `src/routes/index.js`.
-- No crear archivos de rutas separados por módulo o entidad.
-- No declarar endpoints dentro de controladores, servicios, modelos o vistas.
-- Las rutas deben ser breves: método HTTP, endpoint, middleware correspondiente y controlador.
-- Aplicar autenticación y permisos en la capa de rutas mediante middleware cuando corresponda.
-- Usar nombres de endpoints claros y consistentes.
-- No incluir consultas SQL ni lógica de negocio en el router.
-
-Ejemplo:
-
-```js
-const router = require('express').Router()
-const homeController = require('../controllers/homeController')
-
-router.get('/', homeController.index)
-router.get('/api/status', homeController.status)
-
-module.exports = router
-```
+- **Todas las rutas HTTP deben declararse en un único archivo: `src/routes/index.js`.**
+- No crear routers separados por módulo, entidad o funcionalidad.
+- No registrar endpoints desde controladores, servicios, modelos o vistas.
+- Las rutas solo conectan método, endpoint, middleware y controlador.
+- No incluir SQL ni reglas de negocio en el router.
 
 ### Controllers
 
 - Reciben `req` y `res`.
-- Extraen los datos necesarios de la petición.
-- Llaman a los servicios correspondientes.
-- Devuelven vistas, redirecciones, archivos o respuestas JSON.
-- No contienen consultas a la base de datos ni reglas de negocio.
-- No deben registrar rutas.
-- Delegar los errores al middleware centralizado cuando corresponda.
+- Extraen los datos de la petición y llaman a servicios.
+- Devuelven vistas, JSON, redirecciones o archivos.
+- No contienen SQL ni reglas de negocio.
+- No registran rutas.
 
 ### Services
 
-- Concentran la lógica de negocio.
-- Validan reglas y condiciones propias del dominio.
-- Coordinan llamadas a modelos y otros servicios.
-- No dependen de objetos HTTP como `req` y `res`.
-- No renderizan vistas ni envían respuestas HTTP.
-- No deben contener SQL si esa responsabilidad corresponde al modelo.
+- Concentran la lógica de negocio y validaciones.
+- Coordinan modelos y otros servicios.
+- No dependen de objetos HTTP.
+- No renderizan vistas ni envían respuestas.
 
 ### Models
 
-- Son responsables del acceso y manipulación de datos.
-- Centralizan consultas y operaciones de persistencia.
-- No conocen Express, las vistas ni los objetos de petición y respuesta.
-- No deben decidir redirecciones ni códigos HTTP.
-- Mantener las consultas parametrizadas para evitar inyección SQL.
+- Centralizan operaciones de datos y persistencia.
+- No conocen Express, vistas ni objetos HTTP.
+- No deciden redirecciones ni códigos de respuesta.
+- Usan consultas parametrizadas cuando corresponda.
 
-### Middleware
-
-- Implementar autenticación, autorización y controles transversales como middleware reutilizable.
-- No duplicar la misma validación en todos los controladores.
-- Diferenciar autenticación (usuario identificado) de autorización (permiso para realizar una acción).
-- Las respuestas de una API deben usar códigos HTTP adecuados, por ejemplo 401 y 403.
-
-## 4. Estructura de directorios
-
-La estructura inicial recomendada es:
+## 4. Estructura de carpetas
 
 ```text
 project/
@@ -143,16 +156,12 @@ project/
 ├── .env.example
 ├── .gitignore
 ├── README.md
-│
 ├── public/
 │   ├── css/
 │   ├── js/
 │   ├── images/
 │   └── views/
-│       ├── layouts/
-│       ├── partials/
 │       └── pages/
-│
 └── src/
     ├── app.js
     ├── routes/
@@ -166,175 +175,103 @@ project/
     └── utils/
 ```
 
-No es obligatorio crear directorios vacíos si todavía no tienen una función. Al agregar un módulo, ubicar cada archivo en la capa que le corresponde.
+No crear carpetas vacías sin propósito. Cada archivo debe ubicarse en la capa que corresponda.
 
-### Archivos principales
+## 5. Vistas y frontend
 
-- `src/app.js`: configuración de Express, middlewares, vistas, estáticos, router y manejo de errores.
-- `src/routes/index.js`: único punto de declaración de rutas.
-- `public/views/`: plantillas EJS.
-- `public/css/`, `public/js/` y `public/images/`: recursos del frontend.
+- Usar EJS para vistas del servidor.
+- Mantener vistas en `public/views`.
+- Separar CSS y JavaScript del navegador en `public/css` y `public/js`.
+- Reutilizar layouts y partials cuando existan estructuras repetidas.
+- No mezclar consultas ni lógica de negocio en EJS.
+- Escapar contenido dinámico por defecto.
+- Usar HTML sin escape solo para contenido confiable y controlado.
+- Mantener diseño responsive y accesible.
+- En paneles, separar navegación lateral, barra superior y contenido.
+- No agregar footer a paneles por defecto.
+- Para interfaces administrativas, priorizar jerarquía visual, legibilidad y componentes consistentes.
 
-## 5. Vistas EJS y frontend
+### Preferencias visuales
 
-- Separar las vistas de la lógica del backend.
-- Reutilizar layouts y partials en lugar de copiar bloques de HTML.
-- Para paneles administrativos, utilizar un layout común y componentes reutilizables.
-- En ese tipo de panel, separar como mínimo la navegación lateral (`sidebar`), la barra superior (`navbar`) y el contenido de cada página.
-- El sidebar debe ocuparse de la navegación; el navbar, de información contextual como título y usuario; cada página debe contener su propio contenido.
-- Las páginas deben poder incorporarse al layout sin duplicar toda la estructura HTML.
-- No agregar un footer al panel por defecto: incluirlo únicamente si el diseño o los requisitos lo necesitan.
-- Mantener CSS y JavaScript del navegador en archivos separados dentro de `public`, evitando grandes bloques inline.
-- No mezclar consultas a la base de datos con plantillas EJS.
-- Escapar contenido dinámico por defecto. Usar salida HTML sin escape de EJS (`<%- ... %>`) solamente para contenido confiable y controlado, como la inclusión de una plantilla parcial.
-- Mantener una interfaz consistente, responsive y accesible.
+- Interfaz minimalista y ordenada.
+- Para paneles administrativos, estética oscura y sobria como preferencia inicial, salvo que el proyecto requiera otra identidad.
+- Para tiendas o páginas públicas, respetar la identidad visual solicitada. En este prototipo se utiliza una paleta blanca, verde salvia y tonos cálidos muy suaves.
+- Evitar adornos, gradientes y elementos que no aporten información.
+- Priorizar espacio, legibilidad y adaptación a dispositivos.
 
-### Preferencias visuales para paneles
+## 6. Configuración y seguridad
 
-Cuando el proyecto requiera un panel de administración:
-
-- Estética minimalista, oscura y sobria.
-- Usar una paleta coherente de fondos, superficies, bordes, texto y estados.
-- Evitar adornos, gradientes y elementos visuales que no aporten información.
-- Priorizar jerarquía visual, legibilidad y uso eficiente del espacio.
-- Mantener los componentes reutilizables y las páginas visualmente consistentes.
-
-Estas preferencias no deben imponerse a una interfaz pública o a una identidad visual distinta que el proyecto requiera.
-
-## 6. Configuración y variables de entorno
-
-- Los secretos, contraseñas, tokens y credenciales nunca se escriben directamente en el código.
-- Usar variables de entorno para configuración sensible o dependiente del entorno.
-- Mantener un `.env.example` con los nombres de variables necesarias y valores ilustrativos no sensibles.
-- Incluir `.env` en `.gitignore`.
-- No subir archivos de sesión, bases de datos locales ni credenciales.
-- No imprimir secretos en logs ni mensajes de error.
-- Separar configuración de desarrollo y producción.
-
-## 7. Sesiones, autenticación y seguridad
-
-Cuando la aplicación tenga usuarios:
-
+- Nunca escribir secretos, tokens ni contraseñas en el código.
+- Usar variables de entorno y mantener `.env.example`.
+- Incluir `.env` y datos locales sensibles en `.gitignore`.
+- No imprimir credenciales en logs.
 - Configurar sesiones desde un punto central.
-- Utilizar cookies `httpOnly` y `sameSite: 'lax'`.
-- Habilitar `secure: true` en producción cuando se utilice HTTPS.
-- No utilizar el secreto de sesión de desarrollo en producción.
-- Elegir un almacén persistente de sesiones para producción; no depender del MemoryStore predeterminado.
-- Regenerar la sesión al iniciar sesión y destruirla al cerrar sesión.
-- Comprobar permisos en el backend, no solamente ocultar botones en la interfaz.
-- Validar y normalizar los datos recibidos antes de procesarlos.
+- En producción, utilizar HTTPS, cookies seguras y un almacén de sesiones persistente.
+- Regenerar sesiones al autenticar y destruirlas al cerrar sesión.
+- Validar datos en el backend.
+- Verificar permisos en servidor, no solo ocultar controles en la interfaz.
+- Proteger operaciones sensibles contra CSRF cuando corresponda.
+- No exponer trazas internas al cliente.
+
+## 7. Base de datos
+
+- Definir motor de base de datos antes de implementar persistencia.
+- Centralizar conexión y configuración.
+- Mantener operaciones de persistencia en modelos.
 - Usar consultas parametrizadas.
-- Proteger las operaciones que modifican datos contra CSRF cuando la arquitectura de autenticación lo requiera.
-- No devolver trazas internas ni detalles sensibles al cliente.
+- Definir claves, restricciones e índices según el dominio.
+- Versionar migraciones cuando se utilicen.
+- No incluir datos personales reales en muestras o pruebas.
 
 ## 8. Errores y respuestas
 
 - Centralizar el manejo de errores de Express en `app.js`.
-- Evitar repetir bloques de manejo de errores en cada endpoint.
-- Usar códigos HTTP correctos.
-- Mantener mensajes para el usuario separados de los detalles técnicos internos.
-- Registrar información útil para depuración sin exponer credenciales ni datos sensibles.
-- Las respuestas JSON deben mantener una estructura consistente dentro de cada API.
-- No ocultar errores de manera silenciosa.
+- Usar códigos HTTP apropiados.
+- Mantener mensajes de usuario separados de detalles técnicos.
+- Registrar información útil sin exponer datos sensibles.
+- Mantener estructuras JSON consistentes.
+- No ocultar errores silenciosamente.
 
-## 9. Base de datos
+## 9. Dependencias
 
-- La conexión y configuración deben estar centralizadas.
-- Los modelos son los responsables de las operaciones de persistencia.
-- Utilizar parámetros en todas las consultas con datos externos.
-- Definir claves primarias, claves foráneas, índices y restricciones según el dominio.
-- Evitar duplicar consultas en controladores y servicios.
-- Si se utilizan migraciones, mantenerlas versionadas y documentadas.
-- No incluir datos reales, contraseñas ni información privada en datos de prueba.
+- Comprobar si una dependencia existente resuelve la necesidad antes de instalar otra.
+- No agregar paquetes por comodidad si aumentan complejidad innecesaria.
+- No cambiar tecnologías sin motivo técnico.
+- Mantener `package.json` y `package-lock.json` sincronizados.
+- Documentar dependencias relevantes.
 
-## 10. Dependencias y paquetes
+## 10. Nombres, comentarios y documentación
 
-- Antes de incorporar una dependencia, comprobar si Node.js o una librería ya instalada resuelve la necesidad.
-- No instalar paquetes por comodidad si agregan complejidad innecesaria.
-- No reemplazar tecnologías o paquetes existentes sin una razón técnica y sin explicarlo.
-- Mantener `package-lock.json` actualizado junto con `package.json`.
-- Usar versiones compatibles entre sí.
-- Documentar cualquier dependencia relevante y su propósito.
-
-## 11. Convenciones de nombres y organización
-
-- Usar nombres que describan la responsabilidad del archivo.
-- Mantener una convención consistente en todo el proyecto.
+- Usar nombres descriptivos y consistentes.
 - Sufijos orientativos: `Controller`, `Service`, `Model`.
-- Evitar nombres genéricos como `helpers2`, `newFile` o `misc` cuando exista una responsabilidad identificable.
-- Un módulo funcional debe distribuir sus archivos entre las capas correspondientes, sin crear un router propio.
-- Evitar archivos gigantes que mezclen varias responsabilidades.
+- Comentar decisiones y comportamientos no evidentes.
+- No llenar el código de comentarios redundantes.
+- Mantener comentarios existentes salvo que sean incorrectos o se solicite cambiarlos.
+- Actualizar este README cuando cambien instalación, arquitectura o configuración.
 
-## 12. Comentarios y documentación
+## 11. Modificación de código existente
 
-- Comentar decisiones, reglas o comportamientos que no sean evidentes.
-- No llenar el código de comentarios que repitan literalmente cada instrucción.
-- Mantener los comentarios existentes cuando se modifica código, salvo que sean incorrectos o se solicite cambiarlos.
-- Documentar en el README cómo instalar, ejecutar y configurar el proyecto.
-- Actualizar la documentación cuando una modificación cambie la arquitectura, los comandos o la configuración.
+1. Analizar estructura y código antes de cambiar.
+2. Identificar relaciones entre rutas, controladores, servicios, modelos y vistas.
+3. Respetar nombres, orden, estructuras y comentarios existentes.
+4. Evitar reescrituras completas cuando un cambio localizado sea suficiente.
+5. No eliminar funcionalidades ajenas a la tarea.
+6. No inventar configuraciones ni archivos sin necesidad.
+7. Indicar qué archivos se modificaron y por qué.
+8. Cuando se pidan archivos completos, entregar versiones listas para copiar.
+9. Explicar en español los cambios y cómo probarlos.
 
-## 13. Reglas para modificar código existente
+## 12. Verificación antes de terminar
 
-Estas reglas son especialmente importantes al trabajar sobre un proyecto ya iniciado:
-
-1. Analizar primero la estructura y el código existente.
-2. Identificar cómo se relacionan las rutas, controladores, servicios, modelos y vistas antes de modificar.
-3. Respetar nombres, estructuras, orden y comentarios existentes.
-4. No reescribir archivos completos si el cambio puede hacerse de forma localizada, salvo que se solicite expresamente el archivo completo.
-5. No eliminar funcionalidades que no estén relacionadas con el cambio pedido.
-6. No inventar archivos, funciones, rutas o configuraciones que no correspondan al diseño actual.
-7. No cambiar varias capas por comodidad si el cambio solo requiere una.
-8. Indicar claramente qué archivos se modificaron y por qué.
-9. Cuando se soliciten archivos completos, entregar el contenido completo, listo para copiar y pegar.
-10. Explicar en español qué se cambió y cómo probarlo.
-
-## 14. Verificación antes de dar por terminado un cambio
-
-Antes de considerar una tarea terminada:
-
-- Revisar que las rutas estén declaradas únicamente en `src/routes/index.js`.
-- Comprobar que cada capa respete su responsabilidad.
+- Confirmar que las rutas estén únicamente en `src/routes/index.js`.
+- Revisar responsabilidades MVC.
 - Verificar imports y exports CommonJS.
-- Comprobar que no se hayan agregado dependencias innecesarias.
-- Ejecutar las pruebas disponibles.
-- Probar los endpoints y los flujos afectados.
-- Revisar errores de consola y del servidor.
-- Verificar que las vistas y recursos estáticos carguen correctamente.
-- Comprobar que no se hayan filtrado secretos ni archivos locales.
-- Actualizar el README si cambió algún procedimiento.
-
-No afirmar que algo fue probado si no se ejecutó realmente.
-
-## 15. Comandos del proyecto
-
-Instalar dependencias:
-
-```bash
-npm install
-```
-
-Iniciar en modo normal:
-
-```bash
-npm start
-```
-
-Iniciar con reinicio automático usando Node.js:
-
-```bash
-npm run dev
-```
-
-Servidor local:
-
-```text
-http://localhost:3000
-```
-
----
+- Ejecutar pruebas y comprobar los flujos afectados.
+- Revisar errores de servidor y navegador.
+- Verificar vistas y recursos estáticos.
+- Comprobar que no se filtraron secretos.
+- No afirmar que algo fue probado si no se ejecutó.
 
 ## Regla principal
 
-**La arquitectura se respeta en todo momento: rutas centralizadas, controladores delgados, lógica de negocio en servicios y persistencia en modelos.**
-
-Cualquier decisión que se aparte de estas convenciones debe responder a una necesidad técnica real y quedar explicada en la documentación.
+**Rutas centralizadas, controladores delgados, lógica de negocio en servicios y persistencia en modelos.** Toda excepción debe responder a una necesidad técnica real y documentarse.
