@@ -6,6 +6,7 @@ on:
     paths:
       - "public/images/navilens-*.svg"
       - ".github/workflows/render-project-previews.yml"
+      - "public/index.html"
 
 permissions:
   contents: write
