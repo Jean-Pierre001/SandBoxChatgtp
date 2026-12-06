@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
 </head>
-<body>
+<body id="inicio">
   <div class="intro">
     <header class="site-header">
       <a class="brand" href="/" aria-label="Grupo Korven, inicio">
@@ -32,20 +33,77 @@
     </div>
   </div>
 
-  <main class="columns">
-    <section id="grupo">
-      <h2>El grupo</h2>
-      <p>Ideas claras. Soluciones reales.</p>
+  <main>
+    <div class="columns">
+      <article>
+        <h2>El grupo</h2>
+        <p>Ideas claras. Soluciones reales.</p>
+        <a href="#grupo">Conocer el grupo</a>
+      </article>
+      <article>
+        <h2>Distribuidoras</h2>
+        <p>Catálogo digital y gestión de inventario en una misma plataforma.</p>
+        <a href="#proyectos">Ver el proyecto</a>
+      </article>
+      <article>
+        <h2>Contacto</h2>
+        <p>Contanos qué querés construir.</p>
+        <a href="#contacto">Escribirnos</a>
+      </article>
+    </div>
+
+    <section class="band band-light" id="grupo">
+      <div class="wrap">
+        <h2>Ideas claras. Soluciones reales.</h2>
+        <p class="lead">Grupo Korven desarrolla proyectos tecnológicos con una mirada práctica. Transformamos ideas en herramientas digitales útiles, funcionales y preparadas para crecer.</p>
+        <ol class="grid steps">
+          <li><h3>Identificar necesidades</h3><p>Partimos de un problema concreto y de quién lo tiene.</p></li>
+          <li><h3>Crear herramientas</h3><p>Diseñamos y desarrollamos soluciones útiles y funcionales.</p></li>
+          <li><h3>Convertirlas en productos</h3><p>Llevamos las oportunidades a productos digitales preparados para crecer.</p></li>
+        </ol>
+      </div>
     </section>
-    <section id="proyectos">
-      <h2>Distribuidoras</h2>
-      <p>Catálogo digital y gestión de inventario en una misma plataforma.</p>
-      <a href="https://softwarefreemp3.onrender.com/catalogo" target="_blank" rel="noopener noreferrer">Abrir sistema</a>
+
+    <section class="band" id="proyectos">
+      <div class="wrap">
+        <h2>Proyectos</h2>
+        <p class="lead">Proyectos propios y prototipos en evolución.</p>
+        <article class="project">
+          <div class="project-info">
+            <p class="status">Demo disponible</p>
+            <h3>Sistema para distribuidoras</h3>
+            <p>Catálogo digital y herramientas de gestión para organizar productos e inventario desde una misma plataforma.</p>
+            <a class="button" href="https://softwarefreemp3.onrender.com/catalogo" target="_blank" rel="noopener noreferrer">Abrir sistema</a>
+            <p class="hint">La demo puede tardar unos segundos en cargar.</p>
+          </div>
+          <ul class="features">
+            <li><h4>Catálogo online</h4><p>Búsqueda de productos y filtros por categoría.</p></li>
+            <li><h4>Pedidos</h4><p>Armado de la lista de productos desde el catálogo.</p></li>
+            <li><h4>Inventario</h4><p>Panel para cargar, editar e importar productos.</p></li>
+          </ul>
+        </article>
+      </div>
     </section>
-    <section id="contacto">
-      <h2>Contacto</h2>
-      <p><a href="mailto:contacto@grupokorven.com">contacto@grupokorven.com</a></p>
+
+    <section class="band band-silver" id="contacto">
+      <div class="wrap">
+        <h2>Las buenas ideas empiezan con una conversación.</h2>
+        <p class="email">contacto@grupokorven.com</p>
+        <div class="actions">
+          <a class="button" href="mailto:contacto@grupokorven.com">Enviar un correo</a>
+          <button class="button button-outline" type="button" id="copy-email" data-email="contacto@grupokorven.com">Copiar dirección</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="/images/korven-logotipo-blanco.png" alt="Grupo Korven">
+      <span>© <span id="year">2026</span> Grupo Korven</span>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
 </body>
 </html>
