@@ -1,136 +1,84 @@
-# AGENTS.md — Grupo Korven
+# AGENTS.md — Reglas para agentes de IA
 
-Este archivo define las reglas de trabajo para cualquier agente de IA que modifique este repositorio. Debe leerse antes de cambiar código, estilos, contenido o estructura.
+> **Objetivo:** mantener el proyecto, respetar sus decisiones y hacer cambios precisos. No rediseñar ni reestructurar por iniciativa propia.
 
-## 1. Regla principal: preservar antes que rediseñar
+## Reglas obligatorias
 
-La web institucional actual de Grupo Korven tiene una identidad visual aprobada. **No la rediseñes, modernices, simplifiques ni reinterpretes por iniciativa propia.**
+1. **Inspeccioná antes de editar.** Leé este archivo, el README correspondiente y el código relacionado con la tarea.
+2. **Respetá lo existente.** Conservá diseño, arquitectura, nombres, rutas, comentarios y funcionalidades ajenas al pedido.
+3. **Cambios mínimos.** Modificá solo lo necesario para cumplir la solicitud. Evitá refactors, dependencias y archivos nuevos no requeridos.
+4. **No supongas.** No inventes funcionalidades, datos, enlaces, integraciones ni estados de producción.
+5. **Verificá el resultado.** Revisá el diff y probá lo afectado. Indicá claramente qué se comprobó y qué quedó pendiente.
+6. **La instrucción explícita más reciente del usuario prevalece** sobre estas reglas, pero solo para el alcance de esa tarea.
 
-Ante una solicitud de cambios:
-1. Inspecciona primero la implementación existente y el alcance exacto de la petición.
-2. Conserva la composición, jerarquía, proporciones, espaciados, colores, tipografía y comportamiento que no estén incluidos en el cambio solicitado.
-3. Realiza el cambio más pequeño que resuelva el pedido.
-4. No reemplaces una solución existente por otra tecnología o patrón solo por preferencia personal.
-5. Si una mejora implica alterar significativamente la identidad visual o la estructura, consulta antes de implementarla.
+## Identidad visual: sitio institucional
 
-La prioridad es continuidad visual y funcional, no novedad.
+**La web actual de Grupo Korven es la referencia aprobada. No la rediseñes, modernices ni reinterpretes sin autorización expresa.**
 
-## 2. Doctrina visual de Grupo Korven
+Referencia de implementación: `public/index.html` y `public/css/site.css`.
 
-La referencia principal es el sitio institucional en `public/`, especialmente `public/index.html` y `public/css/site.css`, junto con el historial de commits que consolidó el diseño gris y la composición de ancho completo.
+- **Estilo:** minimalista, sobrio, corporativo y tecnológico.
+- **Paleta:** negro `#000000`, blanco `#ffffff`, plata `#c4c8cf`, azul marino `#001838`, gris `#606878`, gris claro `#eef0f3`.
+- **Tipografía:** Archivo. No agregues familias nuevas sin necesidad y autorización.
+- **Estructura:** secciones con fondos de borde a borde, contenido con márgenes amplios y consistentes, jerarquía clara y espacios generosos.
+- **Componentes:** encabezado simple, marca oficial, botones sobrios y tarjetas discretas. Evitá sombras fuertes y convertir cada sección en una tarjeta.
+- **Prohibido introducir por iniciativa propia:** gradientes, neones, colores saturados, glassmorphism, efectos decorativos o un marco que encierre toda la página.
+- **Marca:** reutilizá los logos, isotipos e imágenes existentes en `public/images/`. No los recrees ni reemplaces sin permiso.
+- **Responsive:** adaptá navegación, márgenes y grillas sin cambiar la identidad ni ocultar contenido importante.
+- **Accesibilidad:** HTML semántico, textos alternativos, foco visible, teclado, contraste suficiente y respeto por `prefers-reduced-motion`.
 
-### Identidad y paleta
+**Regla de diseño:** si el pedido no menciona una parte visual, no la cambies. Si exige alterar significativamente la identidad o la composición, consultá antes.
 
-- Estética minimalista, sobria, corporativa y tecnológica.
-- Paleta base: blanco, negro, gris plata y azul marino.
-- Colores de referencia actuales:
-  - Negro: `#000000`
-  - Blanco: `#ffffff`
-  - Plata: `#c4c8cf`
-  - Azul marino: `#001838`
-  - Gris de texto: `#606878`
-  - Fondo gris claro de secciones: `#eef0f3`
-- El gris/plata de la portada es parte importante de la identidad.
-- El azul marino se utiliza como tono de apoyo, no como un acento brillante dominante.
-- No introducir gradientes, neones, paletas saturadas, glassmorphism ni efectos visuales de moda.
-- No cambiar ni recrear los logotipos e isotipos oficiales si no se solicita expresamente.
+## Alcance de cada aplicación
 
-### Tipografía
+- `public/`: sitio institucional; aplica la identidad visual de Grupo Korven.
+- `projects/`: aplicaciones independientes; conservan su propio diseño, arquitectura y dependencias.
+- **No extiendas automáticamente** la estética institucional a la distribuidora u otros productos.
+- No fusiones aplicaciones, compartas estado ni muevas archivos entre proyectos sin pedido explícito.
 
-- La web institucional utiliza Archivo.
-- Mantener la tipografía y sus pesos actuales.
-- No incorporar nuevas familias tipográficas sin una razón funcional y autorización.
-- Mantener títulos claros, contundentes y proporcionados; evitar tamaños exagerados o estilos decorativos.
+## Convenciones técnicas
 
-### Composición y espaciado
+- Respetá la estructura actual del monorepo.
+- El sitio institucional se sirve desde `server.js`.
+- Cada aplicación de `projects/` mantiene su propia configuración y dependencias.
+- Node.js usa CommonJS por defecto, salvo que el proyecto indique otra cosa.
+- Cuando exista MVC, respetá el flujo: **Routes → Controller → Service → Model**.
+- Seguí las convenciones y herramientas ya adoptadas por el proyecto. No agregues frameworks o paquetes por preferencia personal.
+- No agregues CSS global que pueda afectar otras aplicaciones ni acumules overrides si podés corregir la regla original.
 
-- La web institucional utiliza fondos de sección de borde a borde.
-- El contenido interior mantiene márgenes laterales amplios y consistentes.
-- La referencia de margen de escritorio está definida por `--margen` en el CSS.
-- No volver a introducir un marco central, una tarjeta envolvente para toda la página, márgenes exteriores decorativos o sombras alrededor del sitio.
-- Conservar la separación generosa entre secciones y la jerarquía de lectura.
-- Las grillas deben seguir siendo ordenadas, equilibradas y funcionales.
-- Las tarjetas existentes son discretas: bordes sutiles, radios moderados y sin sombras llamativas.
-- No convertir cada sección en una tarjeta.
+## Flujo de trabajo
 
-### Componentes y recursos de marca
+### Antes
+- Identificá qué aplicación y archivos involucra el pedido.
+- Leé su README y las instrucciones locales (`AGENTS.md`, `CLAUDE.md`, etc.).
+- Revisá el comportamiento actual y los posibles efectos secundarios.
 
-- Mantener el encabezado simple, el logotipo corporativo y la navegación actual.
-- Mantener la portada centrada y su jerarquía visual.
-- Los botones deben conservar el contraste negro/blanco y sus variantes actuales.
-- Las secciones oscuras deben respetar el azul marino y el contraste de texto claro.
-- Reutilizar los recursos existentes en `public/images/` antes de crear o descargar otros.
-- No sustituir imágenes, capturas o logotipos por placeholders sin autorización.
+### Durante
+- Implementá el alcance solicitado con el menor cambio razonable.
+- Conservá lo que no se pidió modificar.
+- No elimines comentarios, contenido ni funcionalidades ajenas a la tarea.
 
-### Responsive y accesibilidad
+### Después
+- Revisá el diff y los archivos modificados.
+- Probá rutas, enlaces y comportamiento afectado.
+- Si tocaste la interfaz, verificá escritorio y móvil.
+- Ejecutá las pruebas disponibles; no afirmes que algo funciona si no lo verificaste.
+- Resumí cambios, pruebas realizadas y pendientes.
 
-- La versión móvil debe conservar la misma identidad y jerarquía que escritorio.
-- Adaptar grillas, márgenes y navegación sin introducir un diseño visual diferente.
-- No ocultar contenido importante para resolver problemas de espacio.
-- Mantener HTML semántico, textos alternativos útiles, navegación por teclado, estados de foco visibles y contraste suficiente.
-- Respetar `prefers-reduced-motion`.
+## Documentación que debe consultarse
 
-## 3. Regla de alcance: no mezclar identidades de productos
+- `README.md`: estructura general y despliegue del repositorio.
+- `projects/distribuidora/README.md`: alcance, arquitectura y limitaciones de la distribuidora.
+- Documentación local del proyecto específico antes de modificarlo.
 
-Este repositorio contiene el sitio institucional y aplicaciones independientes dentro de `projects/`.
+## Límites de autonomía
 
-- La doctrina visual de esta guía se aplica directamente al sitio institucional de `public/`.
-- No imponer automáticamente el diseño corporativo a la distribuidora ni a otros proyectos.
-- Cada aplicación conserva su identidad, interfaz y arquitectura existentes, salvo que el usuario solicite unificar diseños.
-- Compartir la marca Grupo Korven no significa que todas las aplicaciones deban tener la misma interfaz.
+Sin autorización expresa, no:
+- rediseñes el sitio institucional ni cambies su identidad;
+- cambies tecnologías, frameworks o arquitectura;
+- reorganices el monorepo o fusiones aplicaciones;
+- elimines funcionalidades existentes;
+- presentes un prototipo como sistema listo para producción.
 
-## 4. Arquitectura y convenciones del repositorio
-
-- Respetar la estructura de monorepo existente.
-- El sitio institucional vive en `public/` y se sirve desde `server.js`.
-- Las aplicaciones independientes viven dentro de `projects/`.
-- Cada proyecto mantiene sus propias dependencias, configuración, backend y frontend.
-- Backend Node.js: CommonJS por defecto, salvo que el proyecto documente otra decisión.
-- En aplicaciones que usan MVC, respetar el flujo existente: Routes → Controller → Service → Model.
-- No mover archivos, fusionar aplicaciones ni compartir estado o dependencias sin una solicitud explícita.
-- No agregar dependencias si la funcionalidad puede resolverse razonablemente con lo que ya existe.
-- Mantener el estilo de código y las convenciones documentadas por cada proyecto.
-
-## 5. Forma de trabajar
-
-Antes de modificar:
-- Leer este archivo y la documentación específica del proyecto afectado.
-- Revisar los archivos y componentes relacionados con el cambio.
-- Comprobar cómo se comporta actualmente la funcionalidad.
-- Identificar dependencias, rutas, estilos compartidos y posibles efectos secundarios.
-
-Al implementar:
-- Cambiar únicamente lo necesario.
-- Evitar refactors no solicitados.
-- No duplicar reglas CSS ni agregar overrides acumulativos cuando se puede modificar la regla existente.
-- No introducir estilos globales que afecten otras aplicaciones.
-- No borrar contenido, comentarios, componentes o funcionalidades que no formen parte del pedido.
-- No inventar datos, enlaces, estados de producción ni capacidades que el sistema no tenga.
-
-Al terminar:
-- Revisar el diff y confirmar que solo se modificó el alcance previsto.
-- Comprobar navegación, enlaces, rutas y comportamiento afectado.
-- Verificar escritorio y móvil cuando se modifique la interfaz.
-- Ejecutar las comprobaciones disponibles y comunicar con precisión qué se probó y qué no.
-- Informar los archivos modificados y cualquier limitación pendiente.
-
-## 6. Límites de autonomía
-
-No hacer sin autorización expresa:
-- Rediseñar la web institucional.
-- Cambiar la paleta, tipografía, logotipo o identidad de marca.
-- Reorganizar secciones o navegación por preferencia estética.
-- Reemplazar tecnologías o introducir frameworks.
-- Reestructurar el monorepo o fusionar proyectos.
-- Eliminar funcionalidades existentes.
-- Convertir un prototipo en un supuesto sistema de producción sin implementar y verificar los requisitos necesarios.
-
-## 7. Documentación complementaria
-
-Antes de trabajar en una aplicación concreta, consultar también su documentación local, especialmente:
-
-- `README.md` en la raíz para el monorepo y el despliegue.
-- `projects/distribuidora/README.md` para alcance, arquitectura y limitaciones de la distribuidora.
-- Cualquier otra guía `AGENTS.md`, `CLAUDE.md` o documentación ubicada dentro del proyecto afectado.
-
-Si dos instrucciones entran en conflicto, prevalece la instrucción explícita más reciente del usuario para esa tarea. Fuera de ese alcance, preservar las reglas y decisiones existentes.
+---
+**Prioridad final:** cumplir el pedido del usuario, preservar todo lo demás y dejar el proyecto verificablemente estable.
