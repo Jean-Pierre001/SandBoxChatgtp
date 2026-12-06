@@ -15,10 +15,10 @@ const mimeTypes = {
 
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
-  const requestedPath = pathname === '/' ? '/index.html' : pathname
-  const filePath = path.resolve(publicDir, `.\u0024{requestedPath.replace(/^\\/+/, '')}`)
+  const requestedPath = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '')
+  const filePath = path.resolve(publicDir, requestedPath)
 
-  if (!filePath.startsWith(publicDir + path.sep)) {
+  if (filePath !== publicDir && !filePath.startsWith(publicDir + path.sep)) {
     res.writeHead(403)
     return res.end('Acceso denegado')
   }
