@@ -14,12 +14,14 @@
   <script src="/js/site.js" defer></script>
 </head>
 <body id="inicio">
+  <div class="page">
   <div class="intro">
     <header class="site-header">
       <a class="brand" href="/" aria-label="Grupo Korven, inicio">
         <img src="/images/korven-logotipo.png" alt="Grupo Korven">
       </a>
       <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
         <a href="#grupo">El grupo</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#contacto">Contacto</a>
@@ -29,7 +31,11 @@
     <div class="hero">
       <img class="hero-logo" src="/images/korven-logotipo.png" alt="">
       <h1>Construimos soluciones para lo que viene.</h1>
-      <a class="button" href="#proyectos">Ver proyectos</a>
+      <p class="hero-lead">Transformamos ideas en herramientas digitales útiles, funcionales y preparadas para crecer.</p>
+        <div class="actions">
+          <a class="button" href="#proyectos">Ver proyectos</a>
+          <a class="button button-outline" href="#contacto">Contactarnos</a>
+        </div>
     </div>
   </div>
 
@@ -52,10 +58,25 @@
       </article>
     </div>
 
+    <section class="band" id="servicios">
+      <div class="wrap">
+        <h2>Qué hacemos</h2>
+        <p class="lead">Soluciones digitales para ideas y negocios.</p>
+        <ul class="cards">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><h3>Sitios web</h3><p>Páginas institucionales claras, que se ven bien en celular y computadora.</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Sistemas de gestión</h3><p>Herramientas para ordenar la información y las tareas diarias de un negocio.</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h3>Catálogos online</h3><p>Productos organizados por categoría y fáciles de buscar.</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><h3>Control de inventario</h3><p>Stock, precios y disponibilidad en un mismo panel.</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><h3>Desarrollo a medida</h3><p>Aplicaciones pensadas para la forma en que trabaja cada equipo.</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c1 1 1 2 1 2h6s0-1 1-2a7 7 0 0 0-4-12z"/></svg><h3>Prototipos</h3><p>Primeras versiones para probar una idea antes de construirla completa.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="band band-light" id="grupo">
       <div class="wrap">
         <h2>Ideas claras. Soluciones reales.</h2>
-        <p class="lead">Grupo Korven desarrolla proyectos tecnológicos con una mirada práctica. Transformamos ideas en herramientas digitales útiles, funcionales y preparadas para crecer.</p>
+        <p class="lead">Grupo Korven desarrolla proyectos tecnológicos con una mirada práctica.</p>
         <ol class="grid steps">
           <li><h3>Identificar necesidades</h3><p>Partimos de un problema concreto y de quién lo tiene.</p></li>
           <li><h3>Crear herramientas</h3><p>Diseñamos y desarrollamos soluciones útiles y funcionales.</p></li>
@@ -64,10 +85,27 @@
       </div>
     </section>
 
+    <section class="band band-dark" id="proceso">
+      <div class="wrap">
+        <h2>Cómo trabajamos</h2>
+        <p class="lead">De la primera charla al producto en marcha.</p>
+        <ol class="timeline">
+          <li><h3>Escuchamos</h3><p>Nos contás qué problema querés resolver.</p></li>
+          <li><h3>Diseñamos</h3><p>Definimos qué hacer y cómo se va a ver.</p></li>
+          <li><h3>Desarrollamos</h3><p>Construimos la solución por partes, para ir revisándola.</p></li>
+          <li><h3>Publicamos</h3><p>La ponemos online y ajustamos lo necesario.</p></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="band" id="proyectos">
       <div class="wrap">
         <h2>Proyectos</h2>
         <p class="lead">Proyectos propios y prototipos en evolución.</p>
+        <div class="screens">
+          <figure><img src="/images/demo-catalogo.png" alt="Pantalla de inicio del catálogo mayorista" width="1280" height="682"><figcaption>Catálogo para clientes</figcaption></figure>
+          <figure><img src="/images/demo-panel.png" alt="Panel de control con resumen de productos y stock" width="1280" height="486"><figcaption>Panel de administración, con datos de ejemplo</figcaption></figure>
+        </div>
         <article class="project">
           <div class="project-info">
             <p class="status">Demo disponible</p>
@@ -82,6 +120,28 @@
             <li><h4>Inventario</h4><p>Panel para cargar, editar e importar productos.</p></li>
           </ul>
         </article>
+      </div>
+    </section>
+
+    <section class="band band-light" id="tecnologias">
+      <div class="wrap">
+        <h2>Tecnologías</h2>
+        <p class="lead">Las herramientas con las que construimos.</p>
+        <ul class="tech">
+          <li>Laravel</li><li>TypeScript</li><li>Eloquent</li><li>Node.js</li><li>Express</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="preguntas">
+      <div class="wrap faq">
+        <h2>Preguntas frecuentes</h2>
+        <div>
+          <details><summary>¿Qué tipo de proyectos desarrollan?</summary><p>Sitios web, sistemas de gestión, catálogos online y prototipos de nuevas ideas.</p></details>
+          <details><summary>¿Puedo probar algún proyecto?</summary><p>Sí. El sistema para distribuidoras tiene una demo online, con el botón “Abrir sistema”.</p></details>
+          <details><summary>¿La demo ya sirve para usar en mi negocio?</summary><p>Todavía es un prototipo: los datos no se guardan de forma permanente. Sirve para ver cómo funcionaría.</p></details>
+          <details><summary>¿Cómo empiezo un proyecto?</summary><p>Escribinos a contacto@grupokorven.com y contanos qué necesitás.</p></details>
+        </div>
       </div>
     </section>
 
@@ -105,5 +165,6 @@
       <a href="#inicio">Volver arriba</a>
     </div>
   </footer>
+  </div>
 </body>
 </html>
