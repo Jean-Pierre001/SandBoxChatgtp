@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
-<defs><linearGradient id="blue" x1="145" y1="30" x2="260" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#4385ff"/><stop offset="1" stop-color="#064cff"/></linearGradient><linearGradient id="edge" x1="38" y1="25" x2="315" y2="335" gradientUnits="userSpaceOnUse"><stop stop-color="#31517e"/><stop offset="1" stop-color="#0b1b34"/></linearGradient></defs>
-<path d="M35 24H115V143L35 223V24Z" fill="#0a1a31" stroke="url(#edge)"/>
-<path d="M115 143L205 24H325L205 143H115Z" fill="url(#blue)" stroke="#2870ff"/>
-<path d="M35 239L115 159V336H35V239Z" fill="#0a1a31" stroke="url(#edge)"/>
-<path d="M115 159H205L300 336H180L115 159Z" fill="#0a1a31" stroke="url(#edge)" transform="translate(0 -16)"/>
-</svg>
