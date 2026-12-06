@@ -3,122 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#c4c8cf">
   <meta name="description" content="Grupo Korven. Desarrollo de soluciones digitales y proyectos tecnológicos.">
   <title>Grupo Korven — Soluciones digitales</title>
-  <link rel="icon" href="/images/korven-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/korven-isotipo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
-  <script src="/js/site.js" defer></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
+<body>
+  <div class="intro">
+    <header class="site-header">
       <a class="brand" href="/" aria-label="Grupo Korven, inicio">
-        <img src="/images/korven-logo-dark.svg" alt="Grupo Korven" width="1100" height="270">
+        <img src="/images/korven-logotipo.png" alt="Grupo Korven">
       </a>
-      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span>
-      </button>
-      <nav class="main-nav" id="menu" aria-label="Navegación principal">
+      <nav aria-label="Navegación principal">
         <a href="#grupo">El grupo</a>
         <a href="#proyectos">Proyectos</a>
-        <a class="button button-small" href="#contacto">Contacto</a>
+        <a href="#contacto">Contacto</a>
       </nav>
+    </header>
+
+    <div class="hero">
+      <img class="hero-logo" src="/images/korven-logotipo.png" alt="">
+      <h1>Construimos soluciones para lo que viene.</h1>
+      <a class="button" href="#proyectos">Ver proyectos</a>
     </div>
-  </header>
+  </div>
 
-  <main id="contenido">
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div>
-          <h1>Construimos soluciones para lo que viene.</h1>
-          <p class="lead">Transformamos ideas en herramientas digitales. Diseñamos y desarrollamos productos útiles, funcionales y preparados para crecer.</p>
-          <div class="actions">
-            <a class="button" href="#proyectos">Ver proyectos</a>
-            <a class="button button-outline" href="#contacto">Hablar con nosotros</a>
-          </div>
-        </div>
-        <svg class="hero-mark" viewBox="30 16 300 324" aria-hidden="true">
-          <path class="piece piece-1" d="M35 24H115V143L35 223Z" fill="#0a1a31"/>
-          <path class="piece piece-2" d="M115 143L205 24H325L205 143Z" fill="#1559ff"/>
-          <path class="piece piece-3" d="M35 239L115 159V336H35Z" fill="#0a1a31"/>
-          <path class="piece piece-4" d="M115 143H205L300 320H180L115 143Z" fill="#0a1a31"/>
-        </svg>
-      </div>
+  <main class="columns">
+    <section id="grupo">
+      <h2>El grupo</h2>
+      <p>Ideas claras. Soluciones reales.</p>
     </section>
-
-    <section class="section section-soft" id="grupo">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2>Ideas claras. Soluciones reales.</h2>
-          <p>Grupo Korven desarrolla proyectos tecnológicos con una mirada práctica.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Identificar necesidades</h3>
-            <p>Partimos de un problema concreto y de quién lo tiene.</p>
-          </li>
-          <li>
-            <h3>Crear herramientas</h3>
-            <p>Diseñamos y desarrollamos soluciones útiles y funcionales.</p>
-          </li>
-          <li>
-            <h3>Convertirlas en productos</h3>
-            <p>Llevamos las oportunidades a productos digitales preparados para crecer.</p>
-          </li>
-        </ol>
-      </div>
+    <section id="proyectos">
+      <h2>Distribuidoras</h2>
+      <p>Catálogo digital y gestión de inventario en una misma plataforma.</p>
+      <a href="https://softwarefreemp3.onrender.com/catalogo" target="_blank" rel="noopener noreferrer">Abrir sistema</a>
     </section>
-
-    <section class="section" id="proyectos">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2>Proyectos</h2>
-          <p>Proyectos propios y prototipos en evolución.</p>
-        </div>
-
-        <article class="project">
-          <div class="project-info">
-            <p class="status">Demo disponible</p>
-            <h3>Sistema para distribuidoras</h3>
-            <p>Catálogo digital y herramientas de gestión para organizar productos e inventario desde una misma plataforma.</p>
-            <a class="button" href="https://softwarefreemp3.onrender.com/catalogo" target="_blank" rel="noopener noreferrer">Abrir sistema<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-            <p class="hint">La demo puede tardar unos segundos en cargar.</p>
-          </div>
-          <ul class="features">
-            <li><strong>Catálogo online</strong><span>Búsqueda de productos y filtros por categoría.</span></li>
-            <li><strong>Pedidos</strong><span>Armado de la lista de productos desde el catálogo.</span></li>
-            <li><strong>Inventario</strong><span>Panel para cargar, editar e importar productos.</span></li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact" id="contacto">
-      <div class="wrap">
-        <h2>Las buenas ideas empiezan con una conversación.</h2>
-        <p>Escribinos y contanos qué querés construir.</p>
-        <div class="actions">
-          <a class="button button-white" href="mailto:contacto@grupokorven.com">Enviar un correo</a>
-          <button class="button button-ghost" type="button" id="copy-email" data-email="contacto@grupokorven.com">Copiar dirección</button>
-        </div>
-        <p class="email">contacto@grupokorven.com</p>
-        <p class="copy-status" id="copy-status" role="status"></p>
-      </div>
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p><a href="mailto:contacto@grupokorven.com">contacto@grupokorven.com</a></p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="footer-brand" href="/"><img src="/images/korven-logo-dark.svg" alt="Grupo Korven" width="1100" height="270"></a>
-      <span>© <span id="year">2026</span> Grupo Korven</span>
-      <a href="#top">Volver arriba</a>
-    </div>
-  </footer>
 </body>
 </html>
