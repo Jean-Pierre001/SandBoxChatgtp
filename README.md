@@ -12,6 +12,24 @@ npm run dev
 
 Abrir http://localhost:3000.
 
+### Despliegue en Render
+
+Crear un **Web Service** conectado a este repositorio:
+
+| Campo | Valor |
+|---|---|
+| Root Directory | (vacío, raíz del repositorio) |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+
+Render asigna automáticamente la variable `PORT`.
+
+El sitio institucional enlaza al catálogo desplegado en:
+
+`https://korven-distribuidora.onrender.com/catalogo`
+
+Nombrar el servicio de Render de la distribuidora como `korven-distribuidora` para conservar esta URL. Si Render asigna otra URL, actualizar el enlace en `public/index.html`.
+
 ## Proyectos
 
 Cada proyecto vive aislado dentro de `projects/`, con sus propias dependencias, configuración, backend y frontend.
@@ -30,6 +48,25 @@ npm run dev
 
 Abrir http://localhost:3000/catalogo y http://localhost:3000/admin.
 
+### Despliegue independiente de la distribuidora
+
+Crear un segundo **Web Service** en Render, usando el mismo repositorio:
+
+| Campo | Valor |
+|---|---|
+| Root Directory | `projects/distribuidora` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+
+Configurar como mínimo:
+
+- `NODE_ENV=production`
+- `SESSION_SECRET`: una clave aleatoria larga y privada.
+
+Render asigna automáticamente `PORT`.
+
+La distribuidora continúa siendo una aplicación independiente. El enlace desde el sitio institucional abre su catálogo online; no ejecuta el proyecto desde GitHub.
+
 ## Estructura
 
 ```text
@@ -40,7 +77,7 @@ Abrir http://localhost:3000/catalogo y http://localhost:3000/admin.
 │       ├── public/
 │       ├── src/
 │       └── package.json
-├── server.js               # Servidor del sitio institucional
+├── server.js
 └── package.json
 ```
 
@@ -55,4 +92,4 @@ Abrir http://localhost:3000/catalogo y http://localhost:3000/admin.
 
 ## Alcance
 
-Este repositorio agrupa prototipos y el sitio institucional. No implica que cada aplicación esté lista para producción. Revisar el README de cada proyecto antes de desplegarlo.
+Este repositorio agrupa prototipos y el sitio institucional. La distribuidora actual es una demo: todavía necesita persistencia y autenticación antes de utilizarse con datos reales o exponerse como sistema de producción.
